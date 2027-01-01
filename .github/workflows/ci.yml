@@ -132,7 +132,7 @@ jobs:
         run: |
           rustup toolchain install 1.88 --profile minimal --no-self-update
           cargo +1.88 check --workspace --all-targets --locked
-      - uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-deny
       - run: cargo deny --all-features check
@@ -170,7 +170,7 @@ jobs:
         with:
           shared-key: v12n
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: nextest
       # Without V12N_TEST_DATABASE_URL the database tests skip themselves.
@@ -264,7 +264,7 @@ jobs:
         with:
           shared-key: v12n-coverage
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-llvm-cov,nextest
       - run: cargo llvm-cov nextest --workspace --locked --profile ci --no-tests=pass --no-report
